@@ -27,6 +27,8 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    twatch.url = "github:0Risotto/twatch";
   };
 
   outputs =
