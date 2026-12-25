@@ -1,6 +1,10 @@
 # assemblies/development.nix — editors and developer tooling.
 {
-  nixos = { };
+  nixos = {
+    imports = [
+      ../units/nixos/services/t3code-remote.nix
+    ];
+  };
 
   home = {
     imports = [

@@ -74,5 +74,6 @@ in
     obsidian
     pi-coding-agent
     opencode
+    t3code
   ];
 }
