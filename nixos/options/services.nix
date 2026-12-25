@@ -2,6 +2,12 @@
 { lib, ... }:
 {
   options.my.services = {
+    docker = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Enable Docker with Compose support";
+    };
+
     flatpak = lib.mkOption {
       type = lib.types.bool;
       default = false;
