@@ -11,18 +11,7 @@
 
   config = lib.mkIf config.my.desktop.ryoku {
     programs.niri.package = lib.mkOverride 49 pkgs.niri;
-    environment.systemPackages = lib.mkBefore [
-      pkgs.niri
-      # nixpkgs wraps Hyprland in a bash script to extend PATH, but NixOS
-      # refuses non-ELF security.wrappers. Run the real binary below and put
-      # the wrapper's runtime deps on the system PATH instead.
-      pkgs.binutils
-      pkgs.hyprland-qtutils
-      pkgs.pciutils
-      pkgs.pkgconf
-    ];
-
-    security.wrappers.Hyprland.source = lib.mkForce "${config.programs.hyprland.package}/bin/.Hyprland-wrapped";
+    environment.systemPackages = lib.mkBefore [ pkgs.niri ];
 
     programs.ryoku = {
       enable = true;
@@ -40,7 +29,9 @@
       updateFlake = config.my.system.flakeDir;
     };
 
-    systemd.user.services.ryoku-rashin.unitConfig.ConditionUser = config.my.host.username;
+    # Upstream ships `ConditionUser = "!@system"`; unitConfig strings do not
+    # merge, so this override must outrank it explicitly.
+    systemd.user.services.ryoku-rashin.unitConfig.ConditionUser = lib.mkForce config.my.host.username;
 
     systemd.user.services.ryoku-shell.serviceConfig.KillMode = lib.mkForce "process";
   };
