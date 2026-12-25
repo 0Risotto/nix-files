@@ -8,6 +8,7 @@
       ../units/home/editors/emacs.nix
       ../units/home/editors/neovim.nix
       ../units/home/apps/dev-packages.nix
+      ../units/home/apps/claude-code.nix
     ];
   };
 }
