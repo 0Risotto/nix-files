@@ -9,10 +9,10 @@
     eza
     bat
     fastfetch
-    herdr
     lazygit
     just
     fzf
     zoxide
+    herdr
   ];
 }
