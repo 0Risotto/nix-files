@@ -39,9 +39,6 @@ abbr --add gm --position command 'git merge'
 abbr --add gh --position command 'gh'
 abbr --add q --position command 'ryoku-shell hub open'
 
-# tmux: attach to the "main" session, creating it if needed.
-alias t 'tmux new -A -s main'
-
 function nixup
     cd $FLAKE && nix flake update
 end

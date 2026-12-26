@@ -27,7 +27,6 @@ in
     ../units/home/shell/cli-packages.nix
     ../units/home/shell/herdr.nix
     ../units/home/shell/starship.nix
-    ../units/home/shell/tmux.nix
   ];
 
   inherit load;
