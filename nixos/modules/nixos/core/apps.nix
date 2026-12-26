@@ -11,7 +11,5 @@ in
 
   environment.systemPackages = with pkgs; [
     chromium
-    nushell
-    stow
   ];
 }

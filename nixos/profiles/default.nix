@@ -9,6 +9,7 @@ in
   baseNixos = [
     ../modules/nixos/core/base.nix
     ../modules/nixos/core/apps.nix
+    ../modules/nixos/core/cli-tools.nix
     ../modules/nixos/core/home-manager.nix
     ../modules/nixos/hardware/kernel.nix
     ../modules/nixos/hardware/filesystems.nix
@@ -24,9 +25,7 @@ in
   # Home modules every user gets, regardless of selected profiles.
   baseHome = [
     ../modules/home/session/base.nix
-    ../modules/home/shell/cli-packages.nix
     ../modules/home/shell/herdr.nix
-    ../modules/home/shell/starship.nix
   ];
 
   inherit load;

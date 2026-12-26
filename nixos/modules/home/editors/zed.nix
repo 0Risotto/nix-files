@@ -7,7 +7,6 @@
 
     extraPackages = with pkgs; [
       nixd
-      tinymist
       rust-analyzer
       clang-tools
       jdt-language-server

@@ -2,7 +2,6 @@
 {
   config,
   my,
-  pkgs,
   ...
 }:
 let
@@ -29,12 +28,10 @@ in
 
     iconTheme = {
       name = theme.icons.name;
-      package = pkgs.flat-remix-icon-theme;
     };
 
     cursorTheme = {
       name = theme.cursor.name;
-      package = pkgs.bibata-cursors;
       size = theme.cursor.size;
     };
 
