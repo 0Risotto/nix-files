@@ -19,8 +19,9 @@
       browser = "firefox";
       shell = "fish";
 
+      hyperionNiriOnly.enable = true;
+
       optionalApps = [
-        "prompt"
         "fastfetch"
         "yazi"
         "cli-tools"

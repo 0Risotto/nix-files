@@ -7,7 +7,7 @@ Never import upward.
 
 | Layer | Path | Contract |
 |---|---|---|
-| data | `data/shared.nix`, `data/hosts/<host>.nix` | Pure data. No `config`/`lib`/`pkgs`, no conditionals, no host logic. |
+| data | `data/shared.nix`, `data/hosts/<host>.nix`, `data/starship.toml` | Pure data. No `config`/`lib`/`pkgs`, no conditionals, no host logic. |
 | lib | `lib/keybinds.nix`, `lib/nixpkgs.nix` | Pure data + helpers. `keybinds.nix` holds the keybind table and renderers; `nixpkgs.nix` holds the shared allowUnfree/overlay policy. No `config`/`pkgs` (except the pure nixpkgs policy attrset). Imported directly by modules/flake modules. |
 | options | `options/*.nix` | `my.*` option declarations only. One domain per file. No effects. |
 | modules | `modules/nixos/{core,hardware,desktop,services}/*.nix`, `modules/home/{session,shell,desktop,editors,apps}/*.nix` | One capability per file. Plain NixOS or HM module; `nixos/` is system, `home/` is home-manager. Reads `config.my.*` / `my.*`; never references a host name or imports a sibling module. A module may be a directory with a `default.nix` plus its own data files (`modules/home/desktop/ryoku/`). |
@@ -32,9 +32,8 @@ Never import upward.
   `~/.config/hypr/user.lua` and `~/.config/fish/user.fish`. Ryoku's materializer seeds those
   files only when absent; `user.kdl`/`user.lua` are loaded last so their values win.
 - **Keybinds live in `lib/keybinds.nix`**, one row per chord with both the niri action and the
-  Hyprland expression. `modules/home/desktop/ryoku/default.nix` renders that table to
-  `niri-binds.kdl` (included by `user.kdl`) and `hypr-binds.lua` (`dofile`'d by `user.lua`).
-  Never hand-write binds in the `.kdl`/`.lua` files.
+  Hyprland expression. `modules/home/desktop/ryoku/default.nix` renders the niri side of that
+  table to `niri-binds.kdl` (included by `user.kdl`). Never hand-write binds in the `.kdl` file.
 
 ## Adding things
 

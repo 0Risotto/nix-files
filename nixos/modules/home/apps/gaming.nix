@@ -3,9 +3,8 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
+    epic-games-launcher
     gamescope
-    heroic
-    lutris
     pcsx2
     prismlauncher
   ];

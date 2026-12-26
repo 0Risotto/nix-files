@@ -13,7 +13,6 @@ lib.mkIf config.my.hardware.audio {
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
 
     # The Synaptics CX31993 USB DAC times out on UAC2 clock negotiation when
     # PipeWire suspends and later resumes the node. Keep it always awake.

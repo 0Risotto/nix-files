@@ -6,9 +6,8 @@
 # (cursor, keyboard layout, displays, flake path) are substituted into them.
 #
 # niri loads user.kdl last and replaces conflicting binds from earlier includes,
-# so user.kdl pulls in niri-binds.kdl. Hyprland loads user.lua last and dofile's
-# hypr-binds.lua. Both bind files are rendered from lib/keybinds.nix, which is
-# the single source of truth for chords and actions on either compositor.
+# so user.kdl pulls in niri-binds.kdl. The bind table is rendered from
+# lib/keybinds.nix, which is the single source of truth for chords and actions.
 #
 # Note: the Hub's keybind page and the Super+K cheatsheet still describe
 # Ryoku's shipped chords, not these overrides.
@@ -26,7 +25,6 @@ let
   keys = import ../../../../lib/keybinds.nix;
 
   niriBinds = pkgs.writeText "niri-binds.kdl" keys.niri;
-  hyprBinds = pkgs.writeText "hypr-binds.lua" keys.hypr;
 
   # Workspaces 1-9 on the external monitor, 10 on the panel.
   workspaceRules = lib.concatLines (
@@ -42,9 +40,6 @@ let
     }
   '';
 
-  secondaryRule = lib.optionalString (
-    displays.secondary != null
-  ) ''hl.workspace_rule({ workspace = "10", monitor = "${displays.secondary}" })'';
 in
 {
   xdg.configFile = {
@@ -61,16 +56,6 @@ in
     "niri/monitors_user.kdl".source = pkgs.replaceVars ./niri-monitors.kdl {
       primaryOutput = displays.primary;
       inherit secondaryOutput;
-    };
-
-    "hypr/user.lua".source = pkgs.replaceVars ./hypr-user.lua {
-      cursorTheme = constants.theme.cursor.name;
-      cursorSize = toString constants.theme.cursor.size;
-      xkbLayout = keyboard.xkb.layout;
-      xkbOptions = keyboard.xkb.options;
-      primaryOutput = displays.primary;
-      inherit secondaryRule;
-      hyprBinds = toString hyprBinds;
     };
 
     "fish/user.fish".source = pkgs.replaceVars ./fish-user.fish {

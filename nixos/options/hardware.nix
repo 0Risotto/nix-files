@@ -5,7 +5,7 @@
     audio = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Enable PipeWire audio (rtkit, ALSA, Pulse, JACK)";
+      description = "Enable PipeWire audio (rtkit, ALSA, Pulse)";
     };
 
     nvidia = lib.mkOption {
@@ -17,7 +17,7 @@
     kvm = lib.mkOption {
       type = lib.types.bool;
       default = false;
-      description = "Enable KVM virtualization (libvirtd, virt-manager)";
+      description = "Enable libvirt/QEMU backend for GNOME Boxes";
     };
   };
 }

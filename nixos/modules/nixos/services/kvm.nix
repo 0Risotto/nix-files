@@ -1,4 +1,4 @@
-# modules/nixos/services/kvm.nix — libvirt/KVM virtualization
+# modules/nixos/services/kvm.nix — minimal libvirt/QEMU backend for GNOME Boxes.
 {
   config,
   lib,
@@ -12,16 +12,7 @@ in
 {
   virtualisation.libvirtd = lib.mkIf cfg {
     enable = true;
-    qemu = {
-      package = pkgs.qemu_kvm;
-      swtpm.enable = true;
-    };
-  };
-
-  services.spice-vdagentd.enable = lib.mkIf cfg true;
-
-  programs.virt-manager = lib.mkIf cfg {
-    enable = true;
+    qemu.package = pkgs.qemu_kvm;
   };
 
   users.users = lib.genAttrs allUsers (_: {
