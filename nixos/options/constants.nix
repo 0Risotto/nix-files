@@ -56,7 +56,7 @@ in
         };
       };
     };
-    default = import ../constants/shared.nix;
+    default = import ../data/shared.nix;
     description = "Host-independent constants shared by all machines";
   };
 
@@ -86,10 +86,10 @@ in
           description = "Additional users, keyed by name";
         };
 
-        assemblies = mkOption {
+        profiles = mkOption {
           type = types.listOf types.str;
           default = [ ];
-          description = "Assemblies composed into this host (assemblies/<name>.nix)";
+          description = "Profiles composed into this host (profiles/<name>.nix)";
         };
 
         displays = mkOption {

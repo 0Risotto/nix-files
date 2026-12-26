@@ -1,6 +1,6 @@
 # flake-modules/hosts.nix — discovers hosts/*.nix and builds flake outputs.
 # A host is a plain NixOS module that sets my.host; composition comes from
-# my.host.assemblies, loaded here (the composition root) to keep module
+# my.host.profiles, loaded here (the composition root) to keep module
 # imports independent of config.
 { self, inputs, ... }:
 let
@@ -14,13 +14,13 @@ let
     in
     map (n: builtins.head (builtins.match "(.*)\\.nix" n)) nixFiles;
 
-  assemblies = import ../assemblies;
+  profiles = import ../profiles;
 
   mkHost =
     name:
     let
-      facts = import (../constants/hosts + "/${name}.nix");
-      selected = assemblies.load (facts.assemblies or [ ]);
+      facts = import (../data/hosts + "/${name}.nix");
+      selected = profiles.load (facts.profiles or [ ]);
     in
     {
       inherit name;
@@ -29,12 +29,12 @@ let
         modules = [
           ../options
         ]
-        ++ assemblies.baseNixos
+        ++ profiles.baseNixos
         ++ map (a: a.nixos) selected
         ++ [
           {
-            # Assembly home halves are shared by every user on the host.
-            home-manager.sharedModules = assemblies.baseHome ++ map (a: a.home or { }) selected;
+            # Profile home halves are shared by every user on the host.
+            home-manager.sharedModules = profiles.baseHome ++ map (a: a.home or { }) selected;
           }
           (hostsDir + "/${name}.nix")
         ];
@@ -44,8 +44,8 @@ let
   mkHomeConfig =
     name:
     let
-      facts = import (../constants/hosts + "/${name}.nix");
-      shared = import ../constants/shared.nix;
+      facts = import (../data/hosts + "/${name}.nix");
+      shared = import ../data/shared.nix;
     in
     {
       inherit name;
@@ -57,8 +57,8 @@ let
         modules = [
           { home = { inherit (facts) username homeDirectory stateVersion; }; }
         ]
-        ++ assemblies.baseHome
-        ++ assemblies.home (facts.assemblies or [ ]);
+        ++ profiles.baseHome
+        ++ profiles.home (facts.profiles or [ ]);
         extraSpecialArgs = {
           inherit inputs;
           my = {
