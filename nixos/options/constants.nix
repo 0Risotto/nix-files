@@ -36,7 +36,6 @@ in
             serif = mkOption { type = types.str; };
             emoji = mkOption { type = types.str; };
             terminal = mkOption { type = types.str; };
-            editor = mkOption { type = types.str; };
             gtk = mkOption { type = types.str; };
           };
 
@@ -79,11 +78,6 @@ in
                   type = types.bool;
                   default = false;
                   description = "Whether user gets wheel + networkmanager groups";
-                };
-                homeModule = mkOption {
-                  type = types.nullOr types.path;
-                  default = null;
-                  description = "Path to user's home-manager config (optional)";
                 };
               };
             }

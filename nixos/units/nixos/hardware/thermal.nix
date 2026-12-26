@@ -1,4 +1,4 @@
-# units/hardware/thermal.nix — Intel thermal management
+# units/nixos/hardware/thermal.nix — Intel thermal management
 {
   services.thermald.enable = true;
 }

@@ -1,4 +1,4 @@
-# units/services/waydroid.nix — Waydroid Android container with Google Play (GApps).
+# units/nixos/services/waydroid.nix — Waydroid Android container with Google Play (GApps).
 #
 # GPU note: Waydroid hard-rejects the NVIDIA driver (unsupported=["nvidia"] in
 # tools/helpers/gpu.py) and falls back to swiftshader software rendering, which

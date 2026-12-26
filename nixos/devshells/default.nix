@@ -1,79 +1,157 @@
+# devshells/default.nix — language shells + composite shells in one table.
 _: {
   perSystem =
-    { pkgs, config, ... }:
+    { pkgs, ... }:
     let
-      inherit (config) devShells;
-      shells = builtins.removeAttrs devShells [
-        "default"
-        "all"
-        "fullstack"
-        "data"
-        "cloud"
-      ];
-    in
-    {
-      devShells = {
-        default = pkgs.mkShell {
-          packages = with pkgs; [
-            ripgrep
-            fd
+      mkFishShell =
+        packages:
+        pkgs.mkShell {
+          inherit packages;
+          shellHook = ''
+            exec fish
+          '';
+        };
+
+      single = {
+        backend = mkFishShell (
+          with pkgs;
+          [
+            jdk
+            maven
+            go
+            rustc
+            cargo
+            python3
+            python3Packages.pip
+            docker-compose
+            kubectl
             jq
             yq
-            just
-            nix-output-monitor
-            nix-tree
-            delta
-            nixd
-            statix
-            deadnix
-            nixfmt
-            treefmt
-            nh
-          ];
-          shellHook = ''
-            exec fish
-          '';
-        };
+            grpcurl
+            postgresql
+            redis
+          ]
+        );
 
-        all = pkgs.mkShell {
-          inputsFrom = builtins.attrValues shells;
-          shellHook = ''
-            exec fish
-          '';
-        };
+        devops = mkFishShell (
+          with pkgs;
+          [
+            docker-compose
+            kubectl
+            k9s
+            ansible
+            hcloud
+            ssm-session-manager-plugin
+          ]
+        );
 
-        fullstack = pkgs.mkShell {
-          inputsFrom = with devShells; [
-            web
-            rust
+        go = mkFishShell (
+          with pkgs;
+          [
             go
-            java
-            backend
-          ];
+            gopls
+            golangci-lint
+            gotools
+          ]
+        );
+
+        java = mkFishShell (
+          with pkgs;
+          [
+            jdk
+            maven
+            gradle
+            spring-boot-cli
+            jdt-language-server
+          ]
+        );
+
+        python = mkFishShell (
+          with pkgs;
+          [
+            python3
+            python3Packages.pip
+            python3Packages.virtualenv
+            poetry
+            ruff
+            basedpyright
+          ]
+        );
+
+        rust = mkFishShell (
+          with pkgs;
+          [
+            rustc
+            cargo
+            clippy
+            rust-analyzer
+            rustfmt
+            cargo-tauri
+          ]
+        );
+
+        web = mkFishShell (
+          with pkgs;
+          [
+            typescript
+            typescript-language-server
+            tailwindcss-language-server
+            prettierd
+            eslint_d
+            prisma
+          ]
+        );
+      };
+
+      composite =
+        names:
+        pkgs.mkShell {
+          inputsFrom = map (name: single.${name}) names;
           shellHook = ''
             exec fish
           '';
         };
 
-        data = pkgs.mkShell {
-          inputsFrom = with devShells; [
-            python
-            go
-          ];
-          shellHook = ''
-            exec fish
-          '';
-        };
+      default = mkFishShell (
+        with pkgs;
+        [
+          ripgrep
+          fd
+          jq
+          yq
+          just
+          nix-output-monitor
+          nix-tree
+          delta
+          nixd
+          statix
+          deadnix
+          nixfmt
+          treefmt
+          nh
+        ]
+      );
+    in
+    {
+      devShells = single // {
+        inherit default;
 
-        cloud = pkgs.mkShell {
-          inputsFrom = with devShells; [
-            devops
-            go
-          ];
-          shellHook = ''
-            exec fish
-          '';
-        };
+        all = composite (builtins.attrNames single);
+        fullstack = composite [
+          "web"
+          "rust"
+          "go"
+          "java"
+          "backend"
+        ];
+        data = composite [
+          "python"
+          "go"
+        ];
+        cloud = composite [
+          "devops"
+          "go"
+        ];
       };
     };
 }

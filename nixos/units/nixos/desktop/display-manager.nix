@@ -1,3 +1,4 @@
+# units/nixos/desktop/display-manager.nix — SDDM display manager
 {
   config,
   lib,

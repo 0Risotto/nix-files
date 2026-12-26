@@ -3,13 +3,10 @@
   nixos = {
     imports = [
       ../units/nixos/services/scx.nix
+      ../units/nixos/services/gaming.nix
     ];
 
     my.services.scx = true;
-
-    programs.steam.enable = true;
-    programs.gamemode.enable = true;
-    hardware.steam-hardware.enable = true;
   };
 
   home = {

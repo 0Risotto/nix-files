@@ -1,4 +1,4 @@
-# units/services/nh.nix — nh Nix CLI helper
+# units/nixos/services/nh.nix — nh Nix CLI helper
 {
   config,
   lib,

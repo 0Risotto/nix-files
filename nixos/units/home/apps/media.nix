@@ -1,4 +1,4 @@
-# units/home/media.nix — media and entertainment
+# units/home/apps/media.nix — media and entertainment
 { inputs, pkgs, ... }:
 let
   # Upstream twatch predates nixpkgs forcing aws-lc-sys to link the system library.

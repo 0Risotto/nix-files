@@ -1,4 +1,4 @@
-# units/services/docker.nix — Docker daemon with Compose support
+# units/nixos/services/docker.nix — Docker daemon with Compose support
 {
   config,
   lib,

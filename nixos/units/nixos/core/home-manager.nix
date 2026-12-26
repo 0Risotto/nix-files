@@ -1,4 +1,4 @@
-# units/system/home-manager.nix — wires home-manager users
+# units/nixos/core/home-manager.nix — wires home-manager users
 {
   config,
   inputs,
@@ -6,10 +6,17 @@
   ...
 }:
 let
-  host = config.my.host;
+  inherit (config.my) host;
   primaryUser = host.username;
-  primaryCfg = host.users.${primaryUser} or { homeModule = null; };
   extraUsers = lib.filterAttrs (name: _: name != primaryUser) host.users;
+
+  mkUser = name: homeDirectory: {
+    home = {
+      username = name;
+      inherit homeDirectory;
+      inherit (host) stateVersion;
+    };
+  };
 in
 {
   imports = [ inputs.home-manager.nixosModules.home-manager ];
@@ -20,23 +27,9 @@ in
     backupFileExtension = "backup";
 
     users = {
-      ${primaryUser} = {
-        imports = lib.optional (primaryCfg.homeModule != null) primaryCfg.homeModule;
-        home = {
-          inherit (host) username homeDirectory stateVersion;
-        };
-        programs.home-manager.enable = true;
-      };
+      ${primaryUser} = mkUser primaryUser host.homeDirectory;
     }
-    // lib.mapAttrs (name: cfg: {
-      imports = lib.optional (cfg.homeModule != null) cfg.homeModule;
-      home = {
-        username = name;
-        homeDirectory = "/home/${name}";
-        inherit (host) stateVersion;
-      };
-      programs.home-manager.enable = true;
-    }) extraUsers;
+    // lib.mapAttrs (name: _: mkUser name "/home/${name}") extraUsers;
 
     extraSpecialArgs = {
       inherit inputs;

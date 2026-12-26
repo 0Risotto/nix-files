@@ -45,24 +45,6 @@ jobs:
           cd nixos && nix fmt -- --fail-on-change
         shell: bash
 
-  lint:
-    name: lint with statix
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: cachix/install-nix-action@v31
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            accept-flake-config = true
-
-
-      - name: Run statix check
-        run: |
-          nix run nixpkgs#statix check ./nixos
-
   devshell:
     name: build default devshell
     runs-on: ubuntu-latest

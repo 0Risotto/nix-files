@@ -29,12 +29,19 @@
         ) hosts
       );
 
+      standaloneHomeChecks = builtins.listToAttrs (
+        map (name: {
+          name = "home-standalone-${name}";
+          value = self.homeConfigurations.${name}.activationPackage;
+        }) (builtins.attrNames self.homeConfigurations)
+      );
+
       lintCheck = pkgs.runCommand "statix-check" { nativeBuildInputs = [ pkgs.statix ]; } ''
         statix check ${../.}
         touch $out
       '';
     in
     {
-      checks = hostChecks // homeChecks // { statix = lintCheck; };
+      checks = hostChecks // homeChecks // standaloneHomeChecks // { statix = lintCheck; };
     };
 }

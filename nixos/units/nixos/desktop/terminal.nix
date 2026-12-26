@@ -1,3 +1,4 @@
+# units/nixos/desktop/terminal.nix — kitty terminal wrapped with theme settings
 {
   config,
   inputs,
@@ -7,7 +8,7 @@
 }:
 let
   wrap = inputs.nix-wrapper-modules.wrappers.kitty.wrap;
-  constants = config.my.constants;
+  inherit (config.my) constants;
 in
 {
   # mkBefore: Ryoku's runtime bundle also ships a plain kitty. The wrapped host

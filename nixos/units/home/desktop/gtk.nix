@@ -1,3 +1,4 @@
+# units/home/desktop/gtk.nix — GTK theme, dconf and file-bookmarks
 {
   config,
   my,

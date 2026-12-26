@@ -1,4 +1,4 @@
-# units/desktop/theme.nix — fonts, icons, cursors, GTK theme
+# units/nixos/desktop/theme.nix — fonts, icons, cursors, GTK theme
 { config, pkgs, ... }:
 let
   fonts = config.my.constants.theme.fonts;

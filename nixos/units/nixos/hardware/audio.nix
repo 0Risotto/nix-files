@@ -1,4 +1,4 @@
-# units/hardware/audio.nix — PipeWire audio stack
+# units/nixos/hardware/audio.nix — PipeWire audio stack
 {
   config,
   lib,

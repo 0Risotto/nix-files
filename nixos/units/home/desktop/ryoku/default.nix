@@ -45,12 +45,10 @@ let
   secondaryRule = lib.optionalString (
     displays.secondary != null
   ) ''hl.workspace_rule({ workspace = "10", monitor = "${displays.secondary}" })'';
-
-  subst = pkgs.replaceVars;
 in
 {
   xdg.configFile = {
-    "niri/user.kdl".source = subst ./niri-user.kdl {
+    "niri/user.kdl".source = pkgs.replaceVars ./niri-user.kdl {
       cursorTheme = constants.theme.cursor.name;
       cursorSize = toString constants.theme.cursor.size;
       xkbLayout = keyboard.xkb.layout;
@@ -60,12 +58,12 @@ in
 
     "niri/niri-binds.kdl".source = niriBinds;
 
-    "niri/monitors_user.kdl".source = subst ./niri-monitors.kdl {
+    "niri/monitors_user.kdl".source = pkgs.replaceVars ./niri-monitors.kdl {
       primaryOutput = displays.primary;
       inherit secondaryOutput;
     };
 
-    "hypr/user.lua".source = subst ./hypr-user.lua {
+    "hypr/user.lua".source = pkgs.replaceVars ./hypr-user.lua {
       cursorTheme = constants.theme.cursor.name;
       cursorSize = toString constants.theme.cursor.size;
       xkbLayout = keyboard.xkb.layout;
@@ -75,7 +73,7 @@ in
       hyprBinds = toString hyprBinds;
     };
 
-    "fish/user.fish".source = subst ./fish-user.fish {
+    "fish/user.fish".source = pkgs.replaceVars ./fish-user.fish {
       flakeDir = my.system.flakeDir;
     };
   };

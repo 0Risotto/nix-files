@@ -1,5 +1,5 @@
-# units/home/gaming.nix — gaming applications
-# steam and gamemode are provided system-wide by assemblies/gaming.nix.
+# units/home/apps/gaming.nix — gaming applications
+# steam and gamemode are provided system-wide by units/nixos/services/gaming.nix.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [

@@ -1,4 +1,4 @@
-# units/hardware/intel.nix — Intel iGPU VAAPI support
+# units/nixos/hardware/intel.nix — Intel iGPU VAAPI support
 # Needed for hardware encode/decode on the iGPU (e.g. portal screen capture
 # hands Intel buffers to gpu-screen-recorder, which then queries VAAPI).
 {

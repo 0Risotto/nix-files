@@ -11,8 +11,6 @@
 
     lanzaboote.url = "github:nix-community/lanzaboote";
 
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
-
     ryoku = {
       url = "github:aethctl/Ryoku-on-NixOS";
       # Keep Ryoku's own tested nixpkgs revision instead of resolving

@@ -60,6 +60,7 @@ cat > "$REPO_DIR/nixos/constants/hosts/${HOSTNAME}.nix" << NIXEOF
     "gaming"
     "media"
     "virtualization"
+    "vpn"
   ];
 
   boot = {
@@ -71,6 +72,7 @@ cat > "$REPO_DIR/nixos/constants/hosts/${HOSTNAME}.nix" << NIXEOF
   swap = {
     device = "/swapfile";
     size = 8192;
+    zramPercent = 0;
   };
 
   disks = {
@@ -78,10 +80,16 @@ cat > "$REPO_DIR/nixos/constants/hosts/${HOSTNAME}.nix" << NIXEOF
     boot = "${boot_device}";
   };
 
-  # NVIDIA bus IDs (only needed for hybrid GPUs).
+  # NVIDIA/Intel bus IDs (only needed for those GPUs).
   gpu = { };
   #   nvidiaBusId = "PCI:1:0:0";
   #   intelBusId = "PCI:0:0:0";
+
+  # Desktop outputs used by Ryoku workspace rules.
+  displays = {
+    primary = "HDMI-A-1";
+    secondary = null;
+  };
 
   efi = {
     secureBoot = false;
@@ -111,7 +119,7 @@ NIXEOF
 
 echo "[5/6] Staging changes for NixOS build..."
 cd "$REPO_DIR"
-git add -A
+git add "nixos/constants/hosts/${HOSTNAME}.nix" "nixos/hosts/${HOSTNAME}.nix"
 
 echo "[6/6] Building NixOS..."
 cd "$REPO_DIR/nixos"

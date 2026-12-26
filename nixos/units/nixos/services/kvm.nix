@@ -1,4 +1,4 @@
-# units/services/kvm.nix — libvirt/KVM virtualization
+# units/nixos/services/kvm.nix — libvirt/KVM virtualization
 {
   config,
   lib,

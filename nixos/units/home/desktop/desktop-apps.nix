@@ -1,4 +1,4 @@
-# units/home/desktop-apps.nix — workbench apps for the desktop session
+# units/home/desktop/desktop-apps.nix — workbench apps for the desktop session
 { pkgs, ... }:
 {
   home.packages = with pkgs; [

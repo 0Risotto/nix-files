@@ -1,4 +1,4 @@
-# units/services/warp.nix — Cloudflare WARP client daemon
+# units/nixos/services/warp.nix — Cloudflare WARP client daemon
 {
   config,
   lib,

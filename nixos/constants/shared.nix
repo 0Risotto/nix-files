@@ -31,7 +31,6 @@
       serif = "Noto Serif";
       emoji = "Noto Color Emoji";
       terminal = "JetBrains Mono Nerd Font";
-      editor = "JetBrains Mono";
       gtk = "Adwaita Sans 11";
     };
 

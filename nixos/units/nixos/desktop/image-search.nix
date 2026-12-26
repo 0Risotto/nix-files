@@ -1,4 +1,4 @@
-# units/desktop/image-search.nix — region screenshot -> reverse image search
+# units/nixos/desktop/image-search.nix — region screenshot -> reverse image search
 #
 # Engine: Yandex by default.
 #

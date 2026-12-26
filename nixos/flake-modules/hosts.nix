@@ -5,6 +5,7 @@
 { self, inputs, ... }:
 let
   hostsDir = ../hosts;
+  nixpkgsPolicy = import ../lib/nixpkgs.nix;
   hostNames =
     let
       entries = builtins.readDir hostsDir;
@@ -51,7 +52,7 @@ let
       value = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = import inputs.nixpkgs {
           system = "x86_64-linux";
-          config.allowUnfree = true;
+          inherit (nixpkgsPolicy) config overlays;
         };
         modules = [
           { home = { inherit (facts) username homeDirectory stateVersion; }; }

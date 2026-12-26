@@ -1,4 +1,4 @@
-# units/hardware/filesystems.nix — disks and swap from host facts
+# units/nixos/hardware/filesystems.nix — disks and swap from host facts
 { config, lib, ... }:
 let
   disks = config.my.host.disks;

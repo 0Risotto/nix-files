@@ -38,7 +38,7 @@ switch:
     nix store diff-closures /run/current-system "$new" || true
     read -r -p "Activate {{host}}? [y/N] " ans
     [ "$ans" = y ] || exit 1
-    nh os switch
+    nh os switch ".#{{host}}"
 
 # Update flake inputs
 update:

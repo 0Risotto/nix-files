@@ -1,4 +1,4 @@
-# units/hardware/memory.nix — zram swap as first tier, VM tuning for compressed swap
+# units/nixos/hardware/memory.nix — zram swap as first tier, VM tuning for compressed swap
 { config, lib, ... }:
 let
   swap = config.my.host.swap;

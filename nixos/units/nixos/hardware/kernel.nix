@@ -1,4 +1,4 @@
-# units/hardware/kernel.nix — kernel packages, modules, microcode, zswap
+# units/nixos/hardware/kernel.nix — kernel packages, modules, microcode, zswap
 {
   config,
   pkgs,

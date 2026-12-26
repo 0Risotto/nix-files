@@ -1,4 +1,4 @@
-# units/hardware/nvidia.nix — NVIDIA drivers, PRIME offload
+# units/nixos/hardware/nvidia.nix — NVIDIA drivers, PRIME offload
 {
   config,
   lib,

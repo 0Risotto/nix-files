@@ -1,9 +1,7 @@
-# units/system/base.nix — core system: users, locale, networking, nix settings
+# units/nixos/core/base.nix — core system: users, locale, networking, nix settings
 { config, lib, ... }:
 let
-  host = config.my.host;
-  constants = config.my.constants;
-  system = config.my.system;
+  inherit (config.my) host constants system;
   primaryUser = host.username;
   extraUsers = lib.filterAttrs (name: _: name != primaryUser) host.users;
 in

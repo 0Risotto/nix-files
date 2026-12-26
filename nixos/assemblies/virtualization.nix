@@ -6,14 +6,14 @@
       ../units/nixos/services/kvm.nix
       ../units/nixos/services/waydroid.nix
     ];
-    my.hardware.kvm = true;
-    my.services.docker = true;
-    my.services.waydroid = true;
+    my = {
+      hardware.kvm = true;
+      services.docker = true;
+      services.waydroid = true;
+    };
   };
 
-  home =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.gnome-boxes ];
-    };
+  home = {
+    imports = [ ../units/home/apps/virtualization.nix ];
+  };
 }
