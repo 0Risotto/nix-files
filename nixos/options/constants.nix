@@ -128,7 +128,7 @@ in
                 size = mkOption { type = types.int; };
                 zramPercent = mkOption {
                   type = types.ints.unsigned;
-                  default = 0;
+                  default = 30;
                   description = "Percent of RAM for a zram swap device; 0 disables zram";
                 };
               };

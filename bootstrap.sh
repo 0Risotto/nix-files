@@ -2,6 +2,8 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+SWAP_FILE="/swapfile"
+SWAP_SIZE_MIB=8192
 
 if [ ! -f /etc/nixos/hardware-configuration.nix ]; then
   echo "Error: /etc/nixos/hardware-configuration.nix not found."
@@ -70,9 +72,9 @@ cat > "$REPO_DIR/nixos/constants/hosts/${HOSTNAME}.nix" << NIXEOF
   };
 
   swap = {
-    device = "/swapfile";
-    size = 8192;
-    zramPercent = 0;
+    device = "${SWAP_FILE}";
+    size = ${SWAP_SIZE_MIB};
+    zramPercent = 30;
   };
 
   disks = {
@@ -121,8 +123,37 @@ echo "[5/6] Staging changes for NixOS build..."
 cd "$REPO_DIR"
 git add "nixos/constants/hosts/${HOSTNAME}.nix" "nixos/hosts/${HOSTNAME}.nix"
 
-echo "[6/6] Building NixOS..."
+ensure_swap() {
+  if swapon --show=NAME --noheadings 2>/dev/null | grep -q .; then
+    return 0
+  fi
+
+  echo "  No active swap; preparing ${SWAP_SIZE_MIB} MiB at ${SWAP_FILE}..."
+  if [ -e "$SWAP_FILE" ]; then
+    if sudo swapon "$SWAP_FILE" 2>/dev/null; then
+      return 0
+    fi
+    sudo rm -f "$SWAP_FILE"
+  fi
+
+  if [ "$(stat -f -c %T / 2>/dev/null || true)" = "btrfs" ] && command -v btrfs >/dev/null 2>&1; then
+    sudo btrfs filesystem mkswapfile --size "${SWAP_SIZE_MIB}M" "$SWAP_FILE"
+  else
+    if ! sudo fallocate -l "${SWAP_SIZE_MIB}M" "$SWAP_FILE" 2>/dev/null; then
+      sudo dd if=/dev/zero of="$SWAP_FILE" bs=1M count="$SWAP_SIZE_MIB" status=progress
+    fi
+    sudo chmod 600 "$SWAP_FILE"
+    sudo mkswap "$SWAP_FILE" >/dev/null
+  fi
+
+  sudo chmod 600 "$SWAP_FILE"
+  sudo swapon "$SWAP_FILE"
+}
+
+echo "[6/6] Preparing swap and building NixOS..."
+ensure_swap
 cd "$REPO_DIR/nixos"
-sudo nixos-rebuild switch --flake ".#${HOSTNAME}"
+# Keep the first build less memory-hungry on freshly installed machines.
+sudo nixos-rebuild switch --flake ".#${HOSTNAME}" --max-jobs 1 --cores 2
 
 echo "Done. After this, just run: nh os switch"
